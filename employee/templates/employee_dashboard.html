@@ -1,0 +1,91 @@
+{% extends "base1.html" %}
+
+{% block title %}Employee Dashboard{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-primary fw-bold">👋 Welcome, {{ request.user.username }}!</h2>
+
+  <div class="row g-4">
+
+    {% comment %} Profile Card {% endcomment %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow h-100 bg-gradient bg-light">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold">👤 Profile</h5>
+          <p class="card-text text-muted">View and update your profile.</p>
+          <a href="{% url 'profile' %}" class="btn btn-outline-primary">View Profile</a>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Apply Leave {% endcomment %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow h-100 bg-gradient bg-light">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold">📝 Apply Leave</h5>
+          <p class="card-text text-muted">Submit your leave request for approval.</p>
+          <a href="{% url 'leave_request' %}" class="btn btn-outline-success">Request Leave</a>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Salary Details {% endcomment %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow h-100 bg-gradient bg-light">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold">💵 Salary Details</h5>
+          <p class="card-text text-muted">View your salary history & payroll details.</p>
+          <a href="{% url 'salary_details' %}" class="btn btn-outline-dark">View Salary</a>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Predict Salary {% endcomment %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow h-100 bg-gradient bg-light">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold">💰 Predict Salary</h5>
+          <p class="card-text text-muted">Estimate salary based on department & performance.</p>
+          <a href="{% url 'predict_salary' %}" class="btn btn-outline-warning">Predict Salary</a>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Predict Leave {% endcomment %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow h-100 bg-gradient bg-light">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold">🗓️ Predict Leave</h5>
+          <p class="card-text text-muted">Check probability of leave being approved.</p>
+          <a href="{% url 'predict_leave' %}" class="btn btn-outline-danger">Predict Leave</a>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Leave Status {% endcomment %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow h-100 bg-gradient bg-light">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold">📄 Leave Status</h5>
+          <p class="card-text text-muted">Check the status of all your leave requests.</p>
+          <a href="{% url 'leave_status' %}" class="btn btn-outline-info">View Status</a>
+        </div>
+      </div>
+    </div>
+
+  {% comment %} Attendance Records {% endcomment %}
+<div class="col-md-6 col-lg-4">
+  <div class="card border-0 shadow h-100 bg-gradient bg-light">
+    <div class="card-body text-center">
+      <h5 class="card-title fw-semibold">📅 My Attendance</h5>
+      <p class="card-text text-muted">View your attendance history.</p>
+      <a href="{% url 'employee_attendance' %}" class="btn btn-outline-primary">View Attendance</a>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>
+{% endblock %}

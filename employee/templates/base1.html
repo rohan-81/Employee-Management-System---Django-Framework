@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Employee Dashboard{% endblock title %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Sidebar with circular gradient */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 210px;
+      {% comment %} background: radial-gradient(circle at top left, #6a11cb, #2575fc, #00c6ff, #0072ff); {% endcomment %}
+      background: linear-gradient(to right, #878d93ff, #4a9caeff,#878d93ff);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* Vertical center */
+      align-items: center; /* Horizontal center */
+      padding: 20px 0;
+      box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar a {
+      color: white;
+      padding: 12px 0;
+      text-decoration: none;
+      font-size: 1rem;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* Hover underline */
+    .sidebar a::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 25%;
+      width: 0%;
+      height: 2px;
+      background-color: yellow;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .sidebar a:hover::after {
+      width: 50%;
+    }
+
+    /* Navbar (Top bar) */
+    .navbar {
+      margin-left:5px; /* Push content to right of sidebar */
+      background: linear-gradient(to right, #878d93ff, #4a9caeff,#878d93ff,#878d93ff,#878d93ff,#878d93ff,#878d93ff,#878d93ff ,#878d93ff,#878d93ff,#878d93ff,#878d93ff,#878d93ff,#878d93ff);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      color: white !important;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    /* Card hover effect */
+    .card:hover {
+      transform: scale(1.05);
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+{% load static %}
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <a href="{% url 'employee_dashboard' %}">🏠 Home</a>
+  <a href="{% url 'leave_request' %}">📝 Apply Leave</a>
+  <a href="{% url 'leave_status' %}">📋 Leave Status</a>
+  <a href="{% url 'predict_salary' %}">💰 Predict Salary</a>
+  <a href="{% url 'predict_leave' %}">🗓️ Predict Leave</a>
+  <a href="{% url 'change_password' %}">⚙ Settings</a>
+  <a href="/logout/">🚪 Logout</a>
+</div>
+
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg px-4">
+  <div class="container-fluid">
+    <span class="navbar-brand">Employee Dashboard</span>
+    <div class="dropdown ms-auto">
+      <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-white" id="userDropdown"
+        data-bs-toggle="dropdown" aria-expanded="false">
+        <img src="{% if request.user.employee.photo %}
+             {{ request.user.employee.photo.url }}
+          {% else %}
+             {% static 'default.jpg' %}
+          {% endif %}" 
+          alt="Profile" width="40" height="40" class="rounded-circle border" style="object-fit: cover;">
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+        <li><a class="dropdown-item" href="{% url 'profile' %}">👤 View Profile</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">🚪 Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main-content">
+  {% block content %}
+  <!-- Page-specific content goes here -->
+  {% endblock %}
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

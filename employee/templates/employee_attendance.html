@@ -1,0 +1,36 @@
+{% extends "base1.html" %}
+
+{% block title %}My Attendance{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-primary fw-bold">📅 My Attendance</h2>
+
+  {% if records %}
+    <table class="table table-bordered table-striped shadow">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in records %}
+        <tr>
+          <td>{{ record.date }}</td>
+          <td>
+            {% if record.status == "Present" %}
+              <span class="badge bg-success">Present</span>
+            {% else %}
+              <span class="badge bg-danger">Absent</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="alert alert-info">No attendance records found.</div>
+  {% endif %}
+</div>
+{% endblock %}

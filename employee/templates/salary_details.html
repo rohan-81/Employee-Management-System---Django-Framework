@@ -1,0 +1,50 @@
+{% extends "base1.html" %}
+
+{% block title %}Salary Details{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-success fw-bold">💵 My Salary Details</h2>
+
+  {% if salaries %}
+    <table class="table table-striped table-bordered shadow">
+      <thead class="table-dark">
+        <tr>
+          <th>Month</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Processed On</th>
+          <th>Slip</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for salary in salaries %}
+          <tr>
+            <td>{{ salary.month }}</td>
+            <td>₹{{ salary.amount }}</td>
+            <td>
+              {% if salary.status == "Processed" %}
+                <span class="badge bg-success">Processed</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% endif %}
+            </td>
+            <td>{{ salary.processed_date }}</td>
+            <td>
+              {% if salary.status == "Processed" %}
+                <a href="{% url 'download_salary_slip' salary.id %}" class="btn btn-sm btn-outline-primary">
+                  Download PDF
+                </a>
+              {% else %}
+                <span class="text-muted">Not available</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="alert alert-info">No salary records found.</div>
+  {% endif %}
+</div>
+{% endblock content %}

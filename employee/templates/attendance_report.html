@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  
+  <!-- Header Section -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">📊 Attendance Report</h2>
+    <a href="{% url 'export_attendance_csv' %}" class="btn btn-success shadow-sm">
+      ⬇️ Export CSV
+    </a>
+  </div>
+
+  <!-- Attendance Table -->
+  <div class="table-responsive shadow rounded">
+    <table class="table align-middle table-hover">
+      <thead class="table-primary text-center">
+        <tr>
+          <th>👨‍💼 Employee</th>
+          <th>📅 Date</th>
+          <th>📌 Status</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        {% for rec in records %}
+        <tr>
+          <td class="fw-semibold">{{ rec.employee.name }}</td>
+          <td>{{ rec.date|date:"d M Y" }}</td>
+          <td>
+            {% if rec.status == "Present" %}
+              <span class="badge bg-success px-3 py-2">✅ Present</span>
+            {% else %}
+              <span class="badge bg-danger px-3 py-2">❌ Absent</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="text-muted py-4">🚫 No attendance records yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

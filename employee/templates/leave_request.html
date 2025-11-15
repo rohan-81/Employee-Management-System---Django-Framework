@@ -1,0 +1,29 @@
+<!-- templates/leave_request.html -->
+{% extends "base1.html" %}
+{% block title %}Apply for Leave{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>📝 Leave Request Form</h2>
+    <form method="post" class="mt-3">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="id_leave_type" class="form-label">Leave Type</label>
+            {{ form.leave_type }}
+        </div>
+        <div class="mb-3">
+            <label for="id_start_date" class="form-label">Start Date</label>
+            {{ form.start_date }}
+        </div>
+        <div class="mb-3">
+            <label for="id_end_date" class="form-label">End Date</label>
+            {{ form.end_date }}
+        </div>
+        <div class="mb-3">
+            <label for="id_reason" class="form-label">Reason</label>
+            {{ form.reason }}
+        </div>
+        <button type="submit" class="btn btn-success">Submit Request</button>
+    </form>
+</div>
+{% endblock %}

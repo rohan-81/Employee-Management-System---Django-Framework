@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>👥 Employee List</h2>
+        <a href="{% url 'add_employee' %}" class="btn btn-primary">➕ Add Employee</a>
+    </div>
+        <!-- 🔎 Search Bar -->
+    <form method="GET" action="" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Search by name, email, or department"
+                   value="{{ request.GET.q }}">
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+        </div>
+    </form>
+
+    {% if employees %}
+        <div class="row">
+            {% for employee in employees %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    {% if employee.photo %}
+                        <img src="{{ employee.photo.url }}" style="height:350px;width:auto;" alt="{{ employee.name }}">
+                    {% else %}
+                        <img src="{% static 'default.jpg' %}" class="card-img-top" alt="No Image" style="height: 350px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ employee.name }}</h5>
+                        <p class="card-text mb-1"><strong>Email:</strong> {{ employee.email }}</p>
+                        <p class="card-text mb-1"><strong>Department:</strong> {{ employee.department }}</p>
+                        <p class="card-text mb-1"><strong>Salary:</strong> ₹ {{ employee.salary }}</p>
+                        <p class="card-text"><strong>Joined:</strong> {{ employee.date_joined }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent d-flex justify-content-between">
+                        <!-- Edit Profile Button -->
+                        <a href="{% url 'update_employee' employee.pk %}" class="btn btn-sm btn-outline-primary">✏ Edit</a>
+
+                        <!-- Delete Button -->
+                        <form action="{% url 'delete_employee' employee.pk %}" method="POST" onsubmit="return confirmDelete();">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger">🗑 Remove</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted">No employees found.</p>
+    {% endif %}
+</div>
+
+<script>
+  function confirmDelete() {
+    return confirm("Are you sure you want to delete this employee?");
+  }
+</script>
+{% endblock content %}

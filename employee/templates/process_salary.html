@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>💰 Process Salary</h2>
+    <a href="{% url 'generate_payroll' %}" class="btn btn-secondary mt-3">generate_payroll</a>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">⬅ Back to Dashboard</a>
+</div>
+{% endblock %}

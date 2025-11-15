@@ -1,0 +1,33 @@
+{% extends 'base1.html' %}
+{% block content %}
+<h2 class="mb-4">📈 Predict Your Salary</h2>
+<form method="POST" class="p-4 border rounded shadow-sm bg-light">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="performance_score">Performance Score</label>
+    <input type="number" name="performance_score" step="0.1" class="form-control" required>
+  {% if score %}
+  <small class="text-info">
+    Your Current performance score is {{ score }}.
+  </small>
+{% endif %}
+
+  </div>
+  <div class="mb-3">
+    <label for="experience">Experience (years)</label>
+    <input type="number" name="experience" step="0.1" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-warning">Predict Salary</button>
+</form>
+{% if accuracy %}
+<div class="alert alert-info mt-3">
+  📊 Model Accuracy : {{ accuracy|floatformat:2 }}%
+</div>
+{% endif %}
+
+{% if predicted_salary %}
+<div class="alert alert-success mt-4">
+  💰 Predicted Salary: ₹{{ predicted_salary|floatformat:2 }}
+</div>
+{% endif %}
+{% endblock %}

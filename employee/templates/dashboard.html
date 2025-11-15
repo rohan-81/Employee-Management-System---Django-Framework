@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  body {
+    background-color: #f8f9fc;
+  }
+
+  .stat-card {
+    border: none;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .stat-card h2 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+  }
+
+  .activity-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .activity-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eaeaea;
+  }
+
+  .activity-list li:last-child {
+    border-bottom: none;
+  }
+
+  .fade-in {
+    animation: fadeInUp 1s ease-in-out;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<h2 class="mb-4 fade-in">👋 Welcome, Admin</h2>
+
+<!-- Stats Cards -->
+<div class="row g-4 fade-in">
+  <div class="col-md-3">
+    <div class="stat-card bg-primary">
+      <h5>Total Employees</h5>
+      <h2>{{ total_employees }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card bg-success">
+      <h5>Present Today</h5>
+      <h2>{{ present_today }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card bg-warning text-dark">
+      <h5>Pending Leaves</h5>
+      <h2>{{ pending_leaves }}</h2>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card bg-danger">
+      <h5>Salary Processed (This Month)</h5>
+      <h2>₹{{ total_salary_processed }}</h2>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-5 fade-in justify-content-center text-center">
+  <div class="col-md-6 d-flex">
+    <div class="card shadow flex-fill">
+      <div class="card-body">
+        <h5 class="card-title fw-semibold">📅 Attendance</h5>
+        <p class="text-muted">Take and manage attendance of employees.</p>
+        <div class="d-grid gap-2">
+          <a href="{% url 'take_attendance' %}" class="btn btn-outline-primary">Take Attendance</a>
+          <a href="{% url 'attendance_report' %}" class="btn btn-outline-secondary">View Report</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 d-flex">
+    <div class="card shadow flex-fill">
+      <div class="card-body">
+        <h5 class="card-title fw-semibold">💵 Payroll</h5>
+        <p class="text-muted">Generate payroll based on attendance.</p>
+        <div class="d-grid gap-2">
+          <a href="{% url 'generate_payroll' %}" class="btn btn-outline-success">Run Payroll</a>
+          <a href="{% url 'process_salary' %}" class="btn btn-outline-dark">Process Salary</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% comment %} <div class="col-md-4 d-flex">
+  <div class="card shadow flex-fill">
+    <div class="card-body">
+      <h5 class="card-title fw-semibold">📢 Announcements</h5>
+      <p class="text-muted">Post and manage announcements for all employees.</p>
+      <div class="d-grid gap-2">
+        <a href="{% url 'create_announcement' %}" class="btn btn-outline-info">Post Announcement</a>
+        <a href="{% url 'announcement_list' %}" class="btn btn-outline-secondary">View Announcements</a>
+      </div>
+    </div>
+  </div>
+</div> {% endcomment %}
+
+</div>
+
+
+<!-- Recent Activities -->
+<div class="card mt-5 p-4 fade-in shadow">
+  <h4 class="mb-3">📌 Recent Activities</h4>
+  <ul class="activity-list">
+    {% for emp in recent_employees %}
+      <li>👤 <b>{{ emp.name }}</b> joined as <i>{{ emp.department.name }}</i>.</li>
+    {% empty %}
+      <li>No employees added yet.</li>
+    {% endfor %}
+
+    {% for leave in recent_leaves %}
+      <li>📝 <b>{{ leave.employee.username }}</b> submitted a <i>{{ leave.leave_type }}</i> leave request.</li>
+    {% empty %}
+      <li>No leave requests yet.</li>
+    {% endfor %}
+
+    {% for salary in recent_salaries %}
+      <li>💰 Processed ₹{{ salary.amount }} for <b>{{ salary.employee.name }}</b> ({{ salary.month }}).</li>
+    {% empty %}
+      <li>No salaries processed yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+<!-- Chart Section -->
+<div class="card mt-5 p-3 fade-in">
+  <h4>📈 Employees by Department</h4>
+  <div class="row" style="justify-content:center" >
+    <div class="col-md-12" style="height:350px;width:auto;" >
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const departments = {{ departments|safe }};
+  const totals = {{ totals|safe }};
+
+  // Pie Chart
+  new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+      labels: departments,
+      datasets: [{
+        data: totals,
+        backgroundColor: [
+          'rgba(255, 99, 132, 0.6)',
+          'rgba(54, 162, 235, 0.6)',
+          'rgba(255, 206, 86, 0.6)',
+          'rgba(75, 192, 192, 0.6)',
+          'rgba(153, 102, 255, 0.6)',
+          'rgba(255, 159, 64, 0.6)'
+        ]
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' }}}
+  });
+</script>
+
+<!-- Overview -->
+<div class="row mt-4 fade-in">
+  <div class="col-md-6">
+    <div class="card p-4 shadow">
+      <h5>⚡ Overview</h5>
+      <p>Total Departments: <b>{{ total_departments }}</b></p>
+      <p>Average Employee Salary: <b>₹{{ avg_salary }}</b></p>
+      <p>Top Performing Employee: <b>{{ top_employee.name }}</b></p>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-4 shadow">
+      <h5>📈 Attendance Trend (Last 7 Days)</h5>
+      <canvas id="attendanceChart" height="100"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('attendanceChart').getContext('2d');
+  const attendanceChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: {{ last7_days_labels|safe }},
+      datasets: [{
+        label: "Present Employees",
+        data: {{ last7_days_attendance|safe }},
+        borderColor: "rgba(54, 162, 235, 1)",
+        backgroundColor: "rgba(54, 162, 235, 0.2)",
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+  });
+</script>
+
+{% endblock %}

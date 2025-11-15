@@ -1,0 +1,43 @@
+{% extends 'base1.html' %}
+{% block content %}
+
+<h2 class="mb-4">📈 Predict Your Leave</h2>
+<form method="post" class="p-4 border rounded shadow-sm bg-light">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="leave_type" class="form-label">Leave Type</label>
+        <select name="leave_type" id="leave_type" class="form-select">
+            <option disabled selected>--- Select Leave Type ---</option>
+            <option value="Sick">Sick</option>
+            <option value="Casual">Casual</option>
+            <option value="Paid">Paid</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="start_date" class="form-label">Start Date</label>
+        <input type="date" name="start_date" id="start_date" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label for="end_date" class="form-label">End Date</label>
+        <input type="date" name="end_date" id="end_date" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label for="reason" class="form-label">Reason</label>
+        <textarea name="reason" id="reason" class="form-control" rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Predict Leave Approval</button>
+</form>
+
+{% if probability %}
+    <div class="alert alert-info mt-4">
+        <h4>Your leave has a <strong>{{ probability }}%</strong> chance of being approved!</h4>
+    </div>
+{% endif %}
+
+
+{% endblock content %}

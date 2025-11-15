@@ -1,0 +1,36 @@
+<table class="table table-striped table-bordered shadow">
+  <thead class="table-dark">
+    <tr>
+      <th>Employee</th>
+      <th>Month</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th>Processed On</th>
+      <th>Action</th>   <!-- ✅ New column -->
+    </tr>
+  </thead>
+  <tbody>
+    {% for salary in salaries %}
+      <tr>
+        <td>{{ salary.employee.name }}</td>
+        <td>{{ salary.month }}</td>
+        <td>₹{{ salary.amount }}</td>
+        <td>
+          {% if salary.status == "Processed" %}
+            <span class="badge bg-success">Processed</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">Pending</span>
+          {% endif %}
+        </td>
+        <td>{{ salary.processed_date }}</td>
+        <td>
+          <!-- ✅ Toggle Button -->
+          <a href="{% url 'toggle_salary_status' salary.id %}" 
+             class="btn btn-sm btn-primary">
+             Toggle
+          </a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

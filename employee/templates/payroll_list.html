@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>📊 Payroll Records</h2>
+        <a href="{% url 'generate_payroll' %}" class="btn btn-primary">⚡ Generate Payroll</a>
+    </div>
+    
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Month</th>
+                <th>Basic Salary</th>
+                <th>Allowances</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Status</th>
+                <th>Generated On</th>
+                <th>Action</th>  <!-- ✅ New -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payrolls %}
+            <tr>
+                <td>{{ p.employee.name }}</td>
+                <td>{{ p.month }}</td>
+                <td>{{ p.basic_salary }}</td>
+                <td>{{ p.allowances }}</td>
+                <td>{{ p.deductions }}</td>
+                <td><strong>{{ p.net_salary }}</strong></td>
+                <td>
+                    {% if p.status == "Processed" %}
+                        <span class="badge bg-success">Processed</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                </td>
+                <td>{{ p.generated_on|date:"d M Y H:i" }}</td>
+                <td>
+                    <a href="{% url 'toggle_payroll_status' p.id %}" class="btn btn-sm 
+                             {% if p.status == 'Processed' %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                             {% if p.status == "Processed" %} Mark Pending {% else %} Mark Processed {% endif %}
+                    </a>
+
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" class="text-center">No payroll records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

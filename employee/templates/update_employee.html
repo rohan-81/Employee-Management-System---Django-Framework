@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>✏ Update Employee</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">💾 Save</button>
+        <a href="{% url 'employee' %}" class="btn btn-secondary">↩ Back</a>
+    </form>
+</div>
+{% endblock %}
